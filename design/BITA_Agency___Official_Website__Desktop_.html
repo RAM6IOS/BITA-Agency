@@ -1,0 +1,793 @@
+<!DOCTYPE html><html lang="en" dir="ltr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BITA Agency — Digital Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9f3688965d528989===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F5F1E9',
+        'royal-purple': '#441AFF',
+        'ink-black': '#111318',
+        'pure-white': '#FFFFFF',
+        'primary': '#441AFF',
+        'on-primary': '#FFFFFF',
+        'primary-tint': '#F3EEFF',
+        'on-primary-tint': '#2400A2',
+        'surface': '#F5F1E9',
+        'on-surface': '#111318',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#111318',
+        'surface-subtle': '#EAE4D7',
+        'on-surface-subtle': '#111318',
+        'dark-surface': '#111318',
+        'on-dark-surface': '#F5F1E9',
+        'dark-surface-elevated': '#1A1D24',
+        'on-dark-surface-elevated': '#FFFFFF',
+        'outline': '#55534E',
+        'outline-variant': '#D8D2C5',
+        'dark-outline': '#9B9890',
+        'dark-outline-variant': '#282B34',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section-lg': '96px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-2.0px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'arabic-body': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "Geist", sans-serif; }
+    html[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- A. Navigation -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+      <a href="#home" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5MEPGwvdF04H2xhTq5KKs92CtHUY_zktK9fiWPDfNnvhaqO7oOrJLuMWFcEmQwVdqO4l-PCuFdHZYymAoiZGgTdf_V6svyBwErLlMDintD-t_Qo6fonE46-90_Sa70H4DyBzHvGHwzTKloa96M444h37I5Qscqrczx3G-8KucS5VgypNYYIEkVhMOlcJoB1KInG2S0dm6BGH4ko3cGSbqkmqu5QwANXBcrnDoj1l7mvwzG_YP1-gJFl8x" alt="BITA Agency Logo" class="h-10 w-auto object-contain mix-blend-multiply" data-stitch-original-src="79562d03b75444ca===../../uploads/oawd4-1da354.jpg">
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+        <a href="#home" data-i18n="nav_home" data-design-text-token="label-md" class="font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">Home</a>
+        <a href="#about" data-i18n="nav_about" data-design-text-token="label-md" class="font-label text-label-md text-outline hover:text-primary transition-colors duration-state-change ease-state-change">About</a>
+        <a href="#services" data-i18n="nav_services" data-design-text-token="label-md" class="font-label text-label-md text-outline hover:text-primary transition-colors duration-state-change ease-state-change">Services</a>
+        <a href="#approach" data-i18n="nav_approach" data-design-text-token="label-md" class="font-label text-label-md text-outline hover:text-primary transition-colors duration-state-change ease-state-change">Our Approach</a>
+        <a href="#contact" data-i18n="nav_contact" data-design-text-token="label-md" class="font-label text-label-md text-outline hover:text-primary transition-colors duration-state-change ease-state-change">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <!-- Language Selector -->
+        <div role="group" aria-label="Language selector" class="inline-flex items-center border border-outline-variant rounded-sm bg-surface-card p-0.5">
+          <button type="button" onclick="setLang(&#39;fr&#39;)" data-lang-btn="fr" class="px-2.5 py-1 rounded-xs font-mono text-mono-sm text-outline hover:text-on-surface transition-colors duration-state-change">FR</button>
+          <button type="button" onclick="setLang(&#39;ar&#39;)" data-lang-btn="ar" class="px-2.5 py-1 rounded-xs font-mono text-mono-sm text-outline hover:text-on-surface transition-colors duration-state-change">AR</button>
+          <button type="button" onclick="setLang(&#39;en&#39;)" data-lang-btn="en" class="px-2.5 py-1 rounded-xs font-mono text-mono-sm bg-on-surface text-pure-white transition-colors duration-state-change">EN</button>
+        </div>
+
+        <!-- Prominent CTA -->
+        <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-i18n="nav_cta" data-design-text-token="label-md">Let&#39;s Discuss Your Project</span>
+        </a>
+
+        <!-- Mobile Drawer Toggle -->
+        <button type="button" id="desktop-mobile-toggle" onclick="toggleMobileMenu()" aria-label="Open menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-card border border-outline-variant text-on-surface hover:border-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Responsive Mobile Drawer -->
+    <div id="mobile-drawer" hidden class="lg:hidden border-t border-outline-variant bg-surface-card px-6 py-6">
+      <div class="flex flex-col gap-4">
+        <a href="#home" onclick="toggleMobileMenu()" data-i18n="nav_home" class="font-label text-label-lg text-on-surface py-1">Home</a>
+        <a href="#about" onclick="toggleMobileMenu()" data-i18n="nav_about" class="font-label text-label-lg text-outline py-1">About</a>
+        <a href="#services" onclick="toggleMobileMenu()" data-i18n="nav_services" class="font-label text-label-lg text-outline py-1">Services</a>
+        <a href="#approach" onclick="toggleMobileMenu()" data-i18n="nav_approach" class="font-label text-label-lg text-outline py-1">Our Approach</a>
+        <a href="#contact" onclick="toggleMobileMenu()" data-i18n="nav_contact" class="font-label text-label-lg text-outline py-1">Contact</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg">
+          <span data-i18n="nav_cta">Let&#39;s Discuss Your Project</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- B. Hero Section -->
+    <section id="home" class="border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Editorial Copy -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-surface-card border border-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-i18n="hero_tag" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface uppercase">BITA AGENCY · DIGITAL SOLUTIONS</span>
+            </div>
+
+            <h1 data-i18n="hero_title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-on-surface text-balance">Digital Solutions. Built with Precision.</h1>
+
+            <p data-i18n="hero_desc" data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-outline max-w-prose text-pretty">We design and develop digital solutions that help businesses improve their operations, organize their workflows, and build better digital experiences.</p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#contact" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-i18n="hero_cta_primary" data-design-text-token="label-lg">Discuss Your Project</span>
+                <span class="material-symbols-outlined text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#services" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-surface-card text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-on-surface hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-i18n="hero_cta_secondary" data-design-text-token="label-lg">Explore Our Services</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Structured Digital Systems Visual Composition -->
+          <div class="lg:col-span-5">
+            <div class="bg-surface-card border border-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+                <span data-i18n="diag_header" class="font-mono text-mono-sm text-on-surface uppercase">SYSTEM ARCHITECTURE // BITA</span>
+                <span class="font-mono text-mono-sm text-primary">DZ · PRODUCTION</span>
+              </div>
+
+              <div class="overflow-hidden rounded-sm border border-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2S1ic6Qgb3mMwk9nZkwYITTR6E8Uf4QL3f2CaWJOrGMIKu17-lCotQZdMJtLo5RTGpPDX8AhTN9JaZ5pf82Kpx87Ivgeu42D3uz1eCDaCCBQIBFOifiXO24zY_4zRXsW3zj-XjKUvVeR64aw4DIeUen7IBb-XdYMd5nptRMGR8hy70v8eX4Q6bzkKNSlUw0-Lr9u-o_I8tDPDqpPT-O1ckyXpQEpqk-Meai5o19EGOPYp0lEc2VZmhKk9KAh6" alt="BITA Agency digital product team collaborating in a modern workspace" class="w-full aspect-[16/9] object-cover" data-stitch-original-src="52ca0e2309ea6e5a===../../images/hero_team_workspace.jpg">
+              </div>
+
+              <!-- Connected Workflow Nodes -->
+              <div class="grid grid-cols-1 gap-3">
+                <div class="border border-outline-variant rounded-sm p-4 bg-surface flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-sm bg-surface-card border border-outline-variant flex items-center justify-center text-on-surface">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+                    </span>
+                    <div>
+                      <p data-i18n="diag_node_1_title" class="font-label text-label-md text-on-surface">Business Operations</p>
+                      <p data-i18n="diag_node_1_sub" class="text-body-sm text-outline text-balance">Requests, Tasks &amp; Internal Logic</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-outline tabular-nums">01</span>
+                </div>
+
+                <div class="flex justify-center" aria-hidden="true">
+                  <div class="w-px h-4 bg-outline-variant"></div>
+                </div>
+
+                <div class="border border-primary rounded-sm p-4 bg-primary-tint flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                    </span>
+                    <div>
+                      <p data-i18n="diag_node_2_title" class="font-label text-label-md text-on-primary-tint">Digital Product Core</p>
+                      <p data-i18n="diag_node_2_sub" class="text-body-sm text-on-primary-tint">Web, Mobile &amp; SaaS Interfaces</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums">02</span>
+                </div>
+
+                <div class="flex justify-center" aria-hidden="true">
+                  <div class="w-px h-4 bg-outline-variant"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="border border-outline-variant rounded-sm p-3.5 bg-surface-card flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="material-symbols-outlined text-[18px] text-on-surface" aria-hidden="true">storefront</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">03</span>
+                    </div>
+                    <p data-i18n="diag_node_3_title" class="font-label text-label-md text-on-surface">E-commerce</p>
+                  </div>
+                  <div class="border border-outline-variant rounded-sm p-3.5 bg-surface-card flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="material-symbols-outlined text-[18px] text-on-surface" aria-hidden="true">sync_alt</span>
+                      <span class="font-mono text-mono-sm text-outline tabular-nums">04</span>
+                    </div>
+                    <p data-i18n="diag_node_4_title" class="font-label text-label-md text-on-surface">Automation</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. About BITA -->
+    <section id="about" class="border-b border-outline-variant bg-surface-card">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <span data-i18n="about_eyebrow" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary uppercase">ABOUT BITA AGENCY</span>
+            <h2 data-i18n="about_title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Digital Thinking. Practical Solutions.</h2>
+            <p data-i18n="about_desc" data-design-text-token="body-lg" class="text-body-lg text-outline text-pretty">
+              BITA Agency is a digital solutions agency based in Algeria. We help businesses transform their ideas and operational requirements into structured, reliable digital products that work in the real world.
+            </p>
+            <div class="mt-2 overflow-hidden rounded-md border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPY_lBsBZESNo2IV-49H_Lu4mkS-PJz7L2-nWDUTJxyhX1KjoH1CW7zNYroC2nsMiNnpE3pSqr6vcmaxr0RFvHbj6_KyvKRqJwzteTjvACMaIszRJ-PuUlyWVC1uRURzYyKcopUp1XzvIOSrTWGEIS7cW_NB5vWIbSBjFgiFK3qSDkWpalwjRkedh4_LeOzoD9IgzX_zuExIbBNT9mDPe7TZ4Sxp1rBuskx6qrpCH0k69zDIS4rN-rfyNBjcxR6A" alt="Software engineer and product designer reviewing clean interface architecture" class="w-full aspect-[4/3] object-cover" data-stitch-original-src="0598aad36d751bca===../../images/about_product_design.jpg">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+            <article class="border border-outline-variant rounded-md p-6 bg-surface flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">search_insights</span>
+              <div class="flex flex-col gap-1.5">
+                <h3 data-i18n="about_p1_title" class="font-headline text-headline-sm text-on-surface">Understanding Real Business Needs</h3>
+                <p data-i18n="about_p1_desc" class="text-body-sm text-outline">We start from your operational reality, constraints, and commercial goals before writing a single line of code.</p>
+              </div>
+            </article>
+
+            <article class="border border-outline-variant rounded-md p-6 bg-surface flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">architecture</span>
+              <div class="flex flex-col gap-1.5">
+                <h3 data-i18n="about_p2_title" class="font-headline text-headline-sm text-on-surface">Designing Practical Solutions</h3>
+                <p data-i18n="about_p2_desc" class="text-body-sm text-outline">Clear interfaces and structured workflows built for daily adoption by your teams and customers.</p>
+              </div>
+            </article>
+
+            <article class="border border-outline-variant rounded-md p-6 bg-surface flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">verified</span>
+              <div class="flex flex-col gap-1.5">
+                <h3 data-i18n="about_p3_title" class="font-headline text-headline-sm text-on-surface">Building Reliable Digital Products</h3>
+                <p data-i18n="about_p3_desc" class="text-body-sm text-outline">Engineered for stability, maintainability, and long-term performance across web and mobile.</p>
+              </div>
+            </article>
+
+            <article class="border border-outline-variant rounded-md p-6 bg-surface flex flex-col justify-between gap-4 h-full">
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">trending_up</span>
+              <div class="flex flex-col gap-1.5">
+                <h3 data-i18n="about_p4_title" class="font-headline text-headline-sm text-on-surface">Improving Business Operations</h3>
+                <p data-i18n="about_p4_desc" class="text-body-sm text-outline">Replacing fragmented manual processes with cohesive systems that save time and reduce errors.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Services (5 Visually Distinct Presentations) -->
+    <section id="services" class="border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24 flex flex-col gap-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span data-i18n="services_eyebrow" class="font-mono text-mono-sm text-primary uppercase">SERVICES</span>
+            <h2 data-i18n="services_title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Structured Capabilities for Modern Businesses.</h2>
+          </div>
+          <a href="#contact" class="inline-flex items-center gap-2 font-label text-label-md text-primary hover:text-on-surface transition-colors duration-state-change">
+            <span data-i18n="services_link">Request a project scope</span>
+            <span class="material-symbols-outlined text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- 12-col Asymmetric Bento Grid for 5 Services -->
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-6 items-stretch">
+          <!-- Service 1 (span 3) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="md:col-span-3 bg-surface-card border border-outline-variant rounded-md p-7 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-4">
+              <div class="w-11 h-11 rounded-sm bg-primary-tint text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">devices</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline tabular-nums">01</span>
+            </header>
+            <div class="bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Responsive Web Apps</span>
+                <span class="font-mono text-mono-sm text-primary">WEB</span>
+              </div>
+              <div class="h-px bg-outline-variant"></div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">iOS &amp; Android Mobile</span>
+                <span class="font-mono text-mono-sm text-outline">MOBILE</span>
+              </div>
+              <div class="h-px bg-outline-variant"></div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Custom Business Logic</span>
+                <span class="font-mono text-mono-sm text-outline">API</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 data-i18n="srv_1_title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Custom Web &amp; Mobile Applications</h3>
+              <p data-i18n="srv_1_desc" data-design-text-token="body-md" class="text-body-md text-outline">Web and mobile applications designed around specific business requirements.</p>
+            </div>
+          </article>
+
+          <!-- Service 2 (span 3) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="md:col-span-3 bg-surface-card border border-outline-variant rounded-md p-7 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-4">
+              <div class="w-11 h-11 rounded-sm bg-primary-tint text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline tabular-nums">02</span>
+            </header>
+            <div class="overflow-hidden rounded-sm border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj30OST9WdYAtLuO4XPIpiciLOD2HsyqOkJ_Y0xlSq9V0oszRCqHkEQ_qISvLN2iu6I8bWsknekBbS44yrG-KvoUWjTfkb4ben1GWHvEeIRqJ_j9EP8mvb_NrDrT-5Pw88HlE_GGR6aDxeeTEvsWeDRaev0pwV8ZgYurZv-ip4psQsTQI4j0cuD0DuQJn1UuE4zV0HexL3qsFthe5SKtNuVP4fJRAFf0WG3-i1ZULZCRTPxTQqcao9Ga1GvjLYff4" alt="Modern e-commerce fulfillment and inventory analytics workspace" class="w-full aspect-[16/9] object-cover" data-stitch-original-src="1c91988e7b1aef52===../../images/service_ecommerce_ops.jpg">
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 data-i18n="srv_2_title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">E-commerce Solutions</h3>
+              <p data-i18n="srv_2_desc" data-design-text-token="body-md" class="text-body-md text-outline">Online stores and e-commerce platforms designed to support product management, orders, and business growth.</p>
+            </div>
+          </article>
+
+          <!-- Service 3 (span 2) -->
+          <article data-component-id="card-elevated-compact" data-component-type="card" data-component-variant="outlined" class="md:col-span-2 bg-surface-card border border-outline-variant rounded-md p-7 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-4">
+              <div class="w-11 h-11 rounded-sm bg-primary-tint text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">folder_managed</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline tabular-nums">03</span>
+            </header>
+            <div class="overflow-hidden rounded-sm border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB544VeK7eHESaxbew1B-z85gGS0qIYW2y_inBY_B-K1asqDfVUIF4kQ9jLiSnTMZGO4nwpEdeD942EsJ-B6BIjjH0NO2hDxrDmdwR89y2sxs4TIidCIbhxkBSPYMvdvLtHaqMvlSzfrY6dXGCC7MI4A9N574e5bqQaF_TvrV7bLUTYvbG0WbgjyxopyNKNHmKmfOlqLj8piYh4kdS8Fr15wX-OvG7tczT7_hM5GHPBOTD9nPcLz8oSylaDuZ-U-u1MgdIr" alt="Business operations manager organizing workflows on a laptop" class="w-full aspect-[16/9] object-cover" data-stitch-original-src="98d1ce4ef2342c26===../../images/service_software_workflow.jpg">
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 data-i18n="srv_3_title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Business Management Software</h3>
+              <p data-i18n="srv_3_desc" data-design-text-token="body-md" class="text-body-md text-outline">Custom systems to organize operations, customers, requests, tasks, documents, and internal workflows.</p>
+            </div>
+          </article>
+
+          <!-- Service 4 (span 2) -->
+          <article data-component-id="card-elevated-compact" data-component-type="card" data-component-variant="outlined" class="md:col-span-2 bg-surface-card border border-outline-variant rounded-md p-7 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-4">
+              <div class="w-11 h-11 rounded-sm bg-primary-tint text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hub</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline tabular-nums">04</span>
+            </header>
+            <div class="bg-surface border border-outline-variant rounded-sm p-4 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Multi-Tenant Core</span>
+                <span class="font-mono text-mono-sm text-primary">SAAS</span>
+              </div>
+              <div class="h-px bg-outline-variant"></div>
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-label text-on-surface">Role &amp; Access Control</span>
+                <span class="font-mono text-mono-sm text-outline">AUTH</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 data-i18n="srv_4_title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">SaaS &amp; Digital Platforms</h3>
+              <p data-i18n="srv_4_desc" data-design-text-token="body-md" class="text-body-md text-outline">Scalable digital platforms designed to provide structured services and digital experiences.</p>
+            </div>
+          </article>
+
+          <!-- Service 5 (span 2) -->
+          <article data-component-id="card-elevated-compact" data-component-type="card" data-component-variant="outlined" class="md:col-span-2 bg-surface-card border border-outline-variant rounded-md p-7 flex flex-col justify-between gap-6 h-full">
+            <header class="flex items-start justify-between gap-4">
+              <div class="w-11 h-11 rounded-sm bg-primary-tint text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+              </div>
+              <span class="font-mono text-mono-sm text-outline tabular-nums">05</span>
+            </header>
+            <div class="overflow-hidden rounded-sm border border-outline-variant">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAf9W_91jU8XHQouHx5054RorWgQ9BpdVryp6nqDngBpV-2x25RHodCT619qMNkgRl1VHIl-n4y3yYVjMNz6DJPJTqeprUaZ5hlQJpY_BDJpZr3dPtWdjFiz9FWycPqYFe23JWsE1ULtSwYiwuN2BCWp4zzo8rsw-FHiCUHZEpiPkc-aunhuCYEFTdB4mAMwQJgnfiFFJ-24kewFiBXkur9hUrFBpoZrii8JZxxxvri7bdL03PBst0hNoz-FcrkpZhFombWgw" alt="Precision developer workstation representing connected automation systems" class="w-full aspect-[16/9] object-cover" data-stitch-original-src="d84e495800110478===../../images/service_automation_systems.jpg">
+            </div>
+            <div class="flex flex-col gap-2">
+              <h3 data-i18n="srv_5_title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Automation &amp; Integrations</h3>
+              <p data-i18n="srv_5_desc" data-design-text-token="body-md" class="text-body-md text-outline">Connecting systems and automating repetitive processes to improve operational efficiency.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Our Approach -->
+    <section id="approach" class="border-b border-outline-variant bg-surface-card">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24 flex flex-col gap-12">
+        <div class="flex flex-col gap-3 max-w-2xl">
+          <span data-i18n="approach_eyebrow" class="font-mono text-mono-sm text-primary uppercase">OUR APPROACH</span>
+          <h2 data-i18n="approach_title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">From Business Needs to Digital Solutions.</h2>
+        </div>
+
+        <!-- Connected 4-Step Horizontal Process -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 items-stretch">
+          <div class="border-t-2 border-primary pt-6 flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-primary tabular-nums">PHASE 01</span>
+            <h3 data-i18n="step_1_title" class="font-headline text-headline-sm text-on-surface">Understand</h3>
+            <p data-i18n="step_1_desc" class="text-body-md text-outline">Discover the business, its needs, and its challenges.</p>
+          </div>
+
+          <div class="border-t-2 border-outline-variant pt-6 flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-outline tabular-nums">PHASE 02</span>
+            <h3 data-i18n="step_2_title" class="font-headline text-headline-sm text-on-surface">Define</h3>
+            <p data-i18n="step_2_desc" class="text-body-md text-outline">Identify the right solution and define its scope.</p>
+          </div>
+
+          <div class="border-t-2 border-outline-variant pt-6 flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-outline tabular-nums">PHASE 03</span>
+            <h3 data-i18n="step_3_title" class="font-headline text-headline-sm text-on-surface">Build</h3>
+            <p data-i18n="step_3_desc" class="text-body-md text-outline">Design and develop the solution.</p>
+          </div>
+
+          <div class="border-t-2 border-outline-variant pt-6 flex flex-col gap-3">
+            <span class="font-mono text-mono-sm text-outline tabular-nums">PHASE 04</span>
+            <h3 data-i18n="step_4_title" class="font-headline text-headline-sm text-on-surface">Improve</h3>
+            <p data-i18n="step_4_desc" class="text-body-md text-outline">Test, refine, and evolve the product.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Why BITA (Dark Surface Contrast Section) -->
+    <section class="bg-dark-surface text-on-dark-surface border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              <span data-i18n="why_eyebrow" class="font-mono text-mono-sm text-on-dark-surface uppercase">WHY BITA</span>
+            </div>
+            <h2 data-i18n="why_title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-surface text-balance">Working Principles Built on Clarity.</h2>
+            <p data-i18n="why_desc" class="text-body-md text-dark-outline text-pretty">Every engagement is guided by discipline, transparent communication, and technical rigor.</p>
+          </div>
+
+          <div class="lg:col-span-8 divide-y divide-dark-outline-variant border-t border-b border-dark-outline-variant">
+            <div class="py-5 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <h3 data-i18n="why_1" class="font-headline text-headline-sm text-on-dark-surface">Practical Thinking</h3>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-outline tabular-nums">01</span>
+            </div>
+            <div class="py-5 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <h3 data-i18n="why_2" class="font-headline text-headline-sm text-on-dark-surface">Purposeful Design</h3>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-outline tabular-nums">02</span>
+            </div>
+            <div class="py-5 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <h3 data-i18n="why_3" class="font-headline text-headline-sm text-on-dark-surface">Technical Precision</h3>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-outline tabular-nums">03</span>
+            </div>
+            <div class="py-5 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <h3 data-i18n="why_4" class="font-headline text-headline-sm text-on-dark-surface">Reliable Development</h3>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-outline tabular-nums">04</span>
+            </div>
+            <div class="py-5 flex items-center justify-between gap-6">
+              <div class="flex items-center gap-4">
+                <span class="w-2 h-2 rounded-full bg-primary shrink-0" aria-hidden="true"></span>
+                <h3 data-i18n="why_5" class="font-headline text-headline-sm text-on-dark-surface">Business-Oriented Solutions</h3>
+              </div>
+              <span class="font-mono text-mono-sm text-dark-outline tabular-nums">05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Contact Section -->
+    <section id="contact" class="border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <span data-i18n="contact_eyebrow" class="font-mono text-mono-sm text-primary uppercase">CONTACT</span>
+            <h2 data-i18n="contact_title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Let&#39;s Build Something Meaningful.</h2>
+            <p data-i18n="contact_desc" class="text-body-lg text-outline text-pretty">Tell us about your business, your challenges, or the digital solution you&#39;re looking for.</p>
+
+            <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+              <span data-i18n="contact_social_label" class="font-mono text-mono-sm text-outline uppercase">OFFICIAL CHANNELS</span>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="https://www.instagram.com/agencybita/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-surface-card border border-outline-variant font-label text-label-md text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  <span>Instagram</span>
+                  <span class="material-symbols-outlined text-[16px] rtl-flip" aria-hidden="true">north_east</span>
+                </a>
+                <a href="https://www.facebook.com/p/BITA-Agency-61595125138940/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-surface-card border border-outline-variant font-label text-label-md text-on-surface hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  <span>Facebook</span>
+                  <span class="material-symbols-outlined text-[16px] rtl-flip" aria-hidden="true">north_east</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-surface-card border border-outline-variant rounded-md p-6 lg:p-8">
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="flex flex-col gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span data-i18n="form_name" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full Name</span>
+                  <input type="text" required placeholder="Amine Benali" class="w-full px-4 py-3 rounded-sm bg-surface text-on-surface border border-outline-variant text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span data-i18n="form_company" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Company / Business Name</span>
+                  <input type="text" required placeholder="Atlas Logistics SARL" class="w-full px-4 py-3 rounded-sm bg-surface text-on-surface border border-outline-variant text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                  <span data-i18n="form_contact" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email or Phone Number</span>
+                  <input type="text" required placeholder="contact@company.dz" class="w-full px-4 py-3 rounded-sm bg-surface text-on-surface border border-outline-variant text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                </label>
+
+                <label class="flex flex-col gap-2">
+                  <span data-i18n="form_service" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Service of Interest</span>
+                  <select class="w-full px-4 py-3 rounded-sm bg-surface text-on-surface border border-outline-variant text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+                    <option value="web-mobile" data-i18n="srv_1_title">Custom Web &amp; Mobile Applications</option>
+                    <option value="ecommerce" data-i18n="srv_2_title">E-commerce Solutions</option>
+                    <option value="management" data-i18n="srv_3_title">Business Management Software</option>
+                    <option value="saas" data-i18n="srv_4_title">SaaS &amp; Digital Platforms</option>
+                    <option value="automation" data-i18n="srv_5_title">Automation &amp; Integrations</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-2">
+                <span data-i18n="form_desc" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Project Description</span>
+                <textarea rows="4" required placeholder="Briefly describe your operational goals, current workflow, and timeline..." class="w-full px-4 py-3 rounded-sm bg-surface text-on-surface border border-outline-variant text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"></textarea>
+              </label>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-sm bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-i18n="form_submit" data-design-text-token="label-lg">Send Your Request</span>
+                  <span class="material-symbols-outlined text-[18px] rtl-flip" aria-hidden="true">arrow_forward</span>
+                </button>
+                <span id="form-status" hidden data-i18n="form_success" class="font-label text-label-md text-primary">Request received. Our team will follow up shortly.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- H. Footer -->
+  <footer class="bg-dark-surface text-on-dark-surface">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14 flex flex-col gap-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 flex flex-col items-start gap-4">
+          <div class="bg-pure-white px-3 py-1.5 rounded-sm inline-flex items-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5MEPGwvdF04H2xhTq5KKs92CtHUY_zktK9fiWPDfNnvhaqO7oOrJLuMWFcEmQwVdqO4l-PCuFdHZYymAoiZGgTdf_V6svyBwErLlMDintD-t_Qo6fonE46-90_Sa70H4DyBzHvGHwzTKloa96M444h37I5Qscqrczx3G-8KucS5VgypNYYIEkVhMOlcJoB1KInG2S0dm6BGH4ko3cGSbqkmqu5QwANXBcrnDoj1l7mvwzG_YP1-gJFl8x" alt="BITA Agency Logo" class="h-8 w-auto object-contain" data-stitch-original-src="79562d03b75444ca===../../uploads/oawd4-1da354.jpg">
+          </div>
+          <p data-i18n="footer_tagline" class="font-label text-label-lg text-on-dark-surface">BITA Agency — Digital Solutions.</p>
+          <p data-i18n="footer_desc" class="text-body-sm text-dark-outline max-w-sm">A digital solutions agency based in Algeria, building practical software, platforms, and automated workflows with precision.</p>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <span data-i18n="footer_nav_title" class="font-mono text-mono-sm text-dark-outline uppercase">NAVIGATION</span>
+          <a href="#home" data-i18n="nav_home" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Home</a>
+          <a href="#about" data-i18n="nav_about" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">About</a>
+          <a href="#services" data-i18n="nav_services" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Services</a>
+          <a href="#approach" data-i18n="nav_approach" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Our Approach</a>
+          <a href="#contact" data-i18n="nav_contact" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Contact</a>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col gap-3">
+          <span data-i18n="footer_srv_title" class="font-mono text-mono-sm text-dark-outline uppercase">SERVICES</span>
+          <a href="#services" data-i18n="srv_1_title" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Custom Web &amp; Mobile Applications</a>
+          <a href="#services" data-i18n="srv_2_title" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">E-commerce Solutions</a>
+          <a href="#services" data-i18n="srv_3_title" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Business Management Software</a>
+          <a href="#services" data-i18n="srv_4_title" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">SaaS &amp; Digital Platforms</a>
+          <a href="#services" data-i18n="srv_5_title" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Automation &amp; Integrations</a>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col gap-3">
+          <span data-i18n="footer_social_title" class="font-mono text-mono-sm text-dark-outline uppercase">SOCIAL</span>
+          <a href="https://www.instagram.com/agencybita/" target="_blank" rel="noopener noreferrer" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Instagram</a>
+          <a href="https://www.facebook.com/p/BITA-Agency-61595125138940/" target="_blank" rel="noopener noreferrer" class="text-body-sm text-on-dark-surface hover:text-primary transition-colors">Facebook</a>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-dark-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-i18n="footer_copy" class="text-body-sm text-dark-outline">© 2026 BITA Agency. All rights reserved.</p>
+        <span class="font-mono text-mono-sm text-dark-outline">ALGERIA // DIGITAL PRECISION</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        nav_home: "Home", nav_about: "About", nav_services: "Services", nav_approach: "Our Approach", nav_contact: "Contact",
+        nav_cta: "Let's Discuss Your Project",
+        hero_tag: "BITA AGENCY · DIGITAL SOLUTIONS",
+        hero_title: "Digital Solutions. Built with Precision.",
+        hero_desc: "We design and develop digital solutions that help businesses improve their operations, organize their workflows, and build better digital experiences.",
+        hero_cta_primary: "Discuss Your Project", hero_cta_secondary: "Explore Our Services",
+        about_eyebrow: "ABOUT BITA AGENCY", about_title: "Digital Thinking. Practical Solutions.",
+        about_desc: "BITA Agency is a digital solutions agency based in Algeria. We help businesses transform their ideas and operational requirements into structured, reliable digital products that work in the real world.",
+        about_p1_title: "Understanding Real Business Needs", about_p1_desc: "We start from your operational reality, constraints, and commercial goals before writing a single line of code.",
+        about_p2_title: "Designing Practical Solutions", about_p2_desc: "Clear interfaces and structured workflows built for daily adoption by your teams and customers.",
+        about_p3_title: "Building Reliable Digital Products", about_p3_desc: "Engineered for stability, maintainability, and long-term performance across web and mobile.",
+        about_p4_title: "Improving Business Operations", about_p4_desc: "Replacing fragmented manual processes with cohesive systems that save time and reduce errors.",
+        services_eyebrow: "SERVICES", services_title: "Structured Capabilities for Modern Businesses.", services_link: "Request a project scope",
+        srv_1_title: "Custom Web & Mobile Applications", srv_1_desc: "Web and mobile applications designed around specific business requirements.",
+        srv_2_title: "E-commerce Solutions", srv_2_desc: "Online stores and e-commerce platforms designed to support product management, orders, and business growth.",
+        srv_3_title: "Business Management Software", srv_3_desc: "Custom systems to organize operations, customers, requests, tasks, documents, and internal workflows.",
+        srv_4_title: "SaaS & Digital Platforms", srv_4_desc: "Scalable digital platforms designed to provide structured services and digital experiences.",
+        srv_5_title: "Automation & Integrations", srv_5_desc: "Connecting systems and automating repetitive processes to improve operational efficiency.",
+        approach_eyebrow: "OUR APPROACH", approach_title: "From Business Needs to Digital Solutions.",
+        step_1_title: "Understand", step_1_desc: "Discover the business, its needs, and its challenges.",
+        step_2_title: "Define", step_2_desc: "Identify the right solution and define its scope.",
+        step_3_title: "Build", step_3_desc: "Design and develop the solution.",
+        step_4_title: "Improve", step_4_desc: "Test, refine, and evolve the product.",
+        why_eyebrow: "WHY BITA", why_title: "Working Principles Built on Clarity.",
+        why_desc: "Every engagement is guided by discipline, transparent communication, and technical rigor.",
+        why_1: "Practical Thinking", why_2: "Purposeful Design", why_3: "Technical Precision", why_4: "Reliable Development", why_5: "Business-Oriented Solutions",
+        contact_eyebrow: "CONTACT", contact_title: "Let's Build Something Meaningful.",
+        contact_desc: "Tell us about your business, your challenges, or the digital solution you're looking for.",
+        contact_social_label: "OFFICIAL CHANNELS",
+        form_name: "Full Name", form_company: "Company / Business Name", form_contact: "Email or Phone Number",
+        form_service: "Service of Interest", form_desc: "Project Description", form_submit: "Send Your Request",
+        form_success: "Request received. Our team will follow up shortly.",
+        footer_tagline: "BITA Agency — Digital Solutions.",
+        footer_desc: "A digital solutions agency based in Algeria, building practical software, platforms, and automated workflows with precision.",
+        footer_nav_title: "NAVIGATION", footer_srv_title: "SERVICES", footer_social_title: "SOCIAL",
+        footer_copy: "© 2026 BITA Agency. All rights reserved."
+      },
+      fr: {
+        nav_home: "Accueil", nav_about: "À propos", nav_services: "Services", nav_approach: "Notre Approche", nav_contact: "Contact",
+        nav_cta: "Discutons de Votre Projet",
+        hero_tag: "BITA AGENCY · SOLUTIONS DIGITALES",
+        hero_title: "Solutions Digitales. Conçues avec Précision.",
+        hero_desc: "Nous concevons et développons des solutions digitales qui aident les entreprises à améliorer leurs opérations, structurer leurs flux de travail et offrir de meilleures expériences numériques.",
+        hero_cta_primary: "Discuter de Votre Projet", hero_cta_secondary: "Explorer Nos Services",
+        about_eyebrow: "À PROPOS DE BITA AGENCY", about_title: "Réflexion Digitale. Solutions Pratiques.",
+        about_desc: "BITA Agency est une agence de solutions digitales basée en Algérie. Nous accompagnons les entreprises pour transformer leurs idées et besoins opérationnels en produits numériques fiables.",
+        about_p1_title: "Comprendre les Besoins Réels", about_p1_desc: "Nous partons de votre réalité opérationnelle, de vos contraintes et de vos objectifs avant d'écrire la moindre ligne de code.",
+        about_p2_title: "Concevoir des Solutions Pratiques", about_p2_desc: "Des interfaces claires et des flux structurés pensés pour une adoption quotidienne par vos équipes et clients.",
+        about_p3_title: "Développer des Produits Fiables", about_p3_desc: "Conçus pour la stabilité, la maintenabilité et la performance durable sur le web et le mobile.",
+        about_p4_title: "Améliorer les Opérations", about_p4_desc: "Remplacer les processus manuels fragmentés par des systèmes unifiés qui font gagner du temps.",
+        services_eyebrow: "SERVICES", services_title: "Des Capacités Structurées pour les Entreprises.", services_link: "Demander un cadrage",
+        srv_1_title: "Applications Web & Mobile sur Mesure", srv_1_desc: "Applications web et mobiles conçues autour de vos exigences métier spécifiques.",
+        srv_2_title: "Solutions E-commerce", srv_2_desc: "Boutiques en ligne et plateformes e-commerce conçues pour gérer vos produits, commandes et croissance.",
+        srv_3_title: "Logiciels de Gestion d'Entreprise", srv_3_desc: "Systèmes sur mesure pour organiser opérations, clients, demandes, tâches, documents et flux internes.",
+        srv_4_title: "SaaS & Plateformes Digitales", srv_4_desc: "Plateformes digitales évolutives conçues pour offrir des services structurés et des expériences numériques.",
+        srv_5_title: "Automatisation & Intégrations", srv_5_desc: "Connecter vos systèmes et automatiser les tâches répétitives pour gagner en efficacité opérationnelle.",
+        approach_eyebrow: "NOTRE APPROCHE", approach_title: "Des Besoins Métier aux Solutions Digitales.",
+        step_1_title: "Comprendre", step_1_desc: "Découvrir l'entreprise, ses besoins et ses défis.",
+        step_2_title: "Définir", step_2_desc: "Identifier la bonne solution et définir son périmètre.",
+        step_3_title: "Construire", step_3_desc: "Concevoir et développer la solution.",
+        step_4_title: "Améliorer", step_4_desc: "Tester, affiner et faire évoluer le produit.",
+        why_eyebrow: "POURQUOI BITA", why_title: "Des Principes Fondés sur la Clarté.",
+        why_desc: "Chaque projet est guidé par la discipline, une communication transparente et la rigueur technique.",
+        why_1: "Réflexion Pratique", why_2: "Design Utile", why_3: "Précision Technique", why_4: "Développement Fiable", why_5: "Solutions Orientées Métier",
+        contact_eyebrow: "CONTACT", contact_title: "Construisons Quelque Chose d'Utile.",
+        contact_desc: "Parlez-nous de votre entreprise, de vos défis ou de la solution digitale que vous recherchez.",
+        contact_social_label: "CANAUX OFFICIELS",
+        form_name: "Nom Complet", form_company: "Entreprise / Société", form_contact: "Email ou Numéro de Téléphone",
+        form_service: "Service Souhaité", form_desc: "Description du Projet", form_submit: "Envoyer Votre Demande",
+        form_success: "Demande reçue. Notre équipe vous répondra rapidement.",
+        footer_tagline: "BITA Agency — Solutions Digitales.",
+        footer_desc: "Une agence de solutions digitales basée en Algérie, concevant logiciels pratiques, plateformes et flux automatisés avec précision.",
+        footer_nav_title: "NAVIGATION", footer_srv_title: "SERVICES", footer_social_title: "RÉSEAUX",
+        footer_copy: "© 2026 BITA Agency. Tous droits réservés."
+      },
+      ar: {
+        nav_home: "الرئيسية", nav_about: "من نحن", nav_services: "الخدمات", nav_approach: "منهجيتنا", nav_contact: "تواصل معنا",
+        nav_cta: "لنناقش مشروعك",
+        hero_tag: "BITA AGENCY · حلول رقمية",
+        hero_title: "حلول رقمية. مبنية بدقة.",
+        hero_desc: "نصمم ونطور حلولاً رقمية تساعد الشركات على تحسين عملياتها، تنظيم مسارات عملها، وبناء تجارب رقمية أفضل.",
+        hero_cta_primary: "ناقش مشروعك", hero_cta_secondary: "استكشف خدماتنا",
+        about_eyebrow: "عن BITA AGENCY", about_title: "تفكير رقمي. حلول عملية.",
+        about_desc: "BITA Agency هي وكالة حلول رقمية مقرها الجزائر، نساعد الشركات على تحويل أفكارها واحتياجاتها التشغيلية إلى منتجات رقمية موثوقة وفعالة.",
+        about_p1_title: "فهم احتياجات العمل الحقيقية", about_p1_desc: "نبدأ من واقعك التشغيلي وتحدياتك وأهدافك التجارية قبل كتابة أي سطر برمجي.",
+        about_p2_title: "تصميم حلول عملية", about_p2_desc: "واجهات واضحة ومسارات عمل منظمة مصممة للاستخدام اليومي من قبل فرقك وعملائك.",
+        about_p3_title: "بناء منتجات رقمية موثوقة", about_p3_desc: "مصممة للاستقرار وسهولة الصيانة والأداء طويل الأمد عبر الويب والهاتف.",
+        about_p4_title: "تطوير العمليات التشغيلية", about_p4_desc: "استبدال العمليات اليدوية المتفرقة بأنظمة متكاملة توفر الوقت وتقلل الأخطاء.",
+        services_eyebrow: "الخدمات", services_title: "قدرات منظمة للشركات الحديثة.", services_link: "اطلب دراسة مشروع",
+        srv_1_title: "تطبيقات ويب وهاتف مخصصة", srv_1_desc: "تطبيقات ويب وهاتف مصممة خصيصاً حول متطلبات عملك.",
+        srv_2_title: "حلول التجارة الإلكترونية", srv_2_desc: "متاجر إلكترونية ومنصات تجارة مصممة لدعم إدارة المنتجات والطلبات ونمو الأعمال.",
+        srv_3_title: "برامج إدارة الأعمال", srv_3_desc: "أنظمة مخصصة لتنظيم العمليات والعملاء والطلبات والمهام والوثائق ومسارات العمل الداخلية.",
+        srv_4_title: "منصات SaaS والمنصات الرقمية", srv_4_desc: "منصات رقمية قابلة للتوسع مصممة لتقديم خدمات منظمة وتجارب رقمية متكاملة.",
+        srv_5_title: "الأتمتة والربط البرمجي", srv_5_desc: "ربط الأنظمة وأتمتة العمليات المتكررة لتحسين الكفاءة التشغيلية.",
+        approach_eyebrow: "منهجيتنا", approach_title: "من احتياجات العمل إلى الحلول الرقمية.",
+        step_1_title: "الفهم", step_1_desc: "استكشاف طبيعة العمل واحتياجاته وتحدياته.",
+        step_2_title: "التحديد", step_2_desc: "تحديد الحل الأنسب وضبط نطاق العمل بدقة.",
+        step_3_title: "البناء", step_3_desc: "تصميم وتطوير الحل الرقمي.",
+        step_4_title: "التحسين", step_4_desc: "الاختبار والصقل وتطوير المنتج باستمرار.",
+        why_eyebrow: "لماذا BITA", why_title: "مبادئ عمل مبنية على الوضوح.",
+        why_desc: "كل مشروع يستند إلى الانضباط والتواصل الشفاف والدقة التقنية.",
+        why_1: "تفكير عملي", why_2: "تصميم هادف", why_3: "دقة تقنية", why_4: "تطوير موثوق", why_5: "حلول موجهة للأعمال",
+        contact_eyebrow: "تواصل معنا", contact_title: "لنبني شيئاً ذا قيمة.",
+        contact_desc: "أخبرنا عن عملك أو التحديات التي تواجهها أو الحل الرقمي الذي تبحث عنه.",
+        contact_social_label: "القنوات الرسمية",
+        form_name: "الاسم الكامل", form_company: "اسم الشركة / النشاط", form_contact: "البريد الإلكتروني أو رقم الهاتف",
+        form_service: "الخدمة المطلوبة", form_desc: "وصف المشروع", form_submit: "أرسل طلبك",
+        form_success: "تم استلام طلبك. سيتواصل معك فريقنا قريباً.",
+        footer_tagline: "BITA Agency — حلول رقمية.",
+        footer_desc: "وكالة حلول رقمية في الجزائر، نبني برمجيات عملية ومنصات وأنظمة مؤتمتة بدقة.",
+        footer_nav_title: "التنقل", footer_srv_title: "الخدمات", footer_social_title: "التواصل",
+        footer_copy: "© 2026 BITA Agency. جميع الحقوق محفوظة."
+      }
+    };
+
+    function setLang(lang) {
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const dict = translations[lang] || translations.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = active
+          ? 'px-2.5 py-1 rounded-xs font-mono text-mono-sm bg-on-surface text-pure-white transition-colors duration-state-change'
+          : 'px-2.5 py-1 rounded-xs font-mono text-mono-sm text-outline hover:text-on-surface transition-colors duration-state-change';
+      });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      document.getElementById('form-status').hidden = false;
+    }
+  </script>
+
+
+</body></html>

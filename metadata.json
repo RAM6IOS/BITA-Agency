@@ -1,0 +1,6 @@
+{
+  "name": "BITA Agency",
+  "description": "Digital solutions agency based in Algeria building custom web & mobile apps, e-commerce platforms, business management software, SaaS products, and workflow automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
